@@ -43,7 +43,7 @@ protocols=(file http https httpproxy tcp tls udp rtp rtmp rtmps rtmpt rtmpts srt
 parsers=(aac aac_latm ac3 av1 dca dvbsub dvdsub flac h263 h264 hevc mjpeg mlp mpeg4video mpegaudio mpegvideo opus png vorbis vp8 vp9 webp)
 filters=(
   buffer buffersink abuffer abuffersink format aformat null anull scale aresample bwdif yadif hflip vflip
-  transpose rotate crop pad setsar setdar volume atempo asetrate pan amix testsrc
+  transpose rotate crop cropdetect pad setsar setdar volume atempo asetrate pan amix testsrc
 )
 list() {
   local IFS=,
