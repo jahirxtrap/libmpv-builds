@@ -12,7 +12,7 @@ rm -rf "$prefix" "$work/build"
 mkdir -p "$work/src" "$work/build" "$prefix/lib/pkgconfig" "$prefix/include" "$dist"
 
 decoders=(
-  h264 hevc mpeg1video mpeg2video mpeg4 h263 msmpeg4v3 vp8 vp9 av1 libdav1d theora mjpeg png bmp webp
+  h264 hevc mpeg1video mpeg2video mpeg4 h263 msmpeg4v3 vp8 vp9 av1 libdav1d theora mjpeg png bmp webp rawvideo wrapped_avframe
   aac aac_fixed aac_latm mp3 mp3float mp2 mp2float ac3 ac3_fixed eac3 dca truehd mlp opus vorbis flac alac
   pcm_s16le pcm_s16be pcm_s24le pcm_s24be pcm_s32le pcm_f32le pcm_u8 pcm_alaw pcm_mulaw pcm_dvd pcm_bluray
   wmav1 wmav2 wmapro amrnb amrwb
