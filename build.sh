@@ -173,7 +173,7 @@ meson_build "$libplacebo" -Dvulkan=disabled -Dopengl=disabled -Dd3d11=disabled -
 
 mpv="$(fetch mpv "$MPV_URL" "$MPV_SHA256")"
 LDFLAGS="$mpv_link" meson setup "$work/build/mpv" "$mpv" "${meson_args[@]}" --default-library=shared --auto-features=disabled \
-  -Dlibmpv=true -Dcplayer=false -Dgpl=false -Dtests=false -Dfuzzers=false -Dbuild-date=false \
+  -Dlibmpv=true -Dcplayer=false -Dgpl=false -Dgl=disabled -Dtests=false -Dfuzzers=false -Dbuild-date=false \
   -Dmanpage-build=disabled -Dhtml-build=disabled -Dpdf-build=disabled -Dlibavdevice=enabled "${mpv_args[@]}"
 meson install -C "$work/build/mpv"
 
