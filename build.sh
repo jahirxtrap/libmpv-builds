@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+shopt -s inherit_errexit
 
 target="${1:?usage: build.sh linux-x86_64|windows-x86_64|android-aarch64|android-armv7|android-x86_64|macos-arm64|macos-x86_64|macos-universal}"
 root="$(cd "$(dirname "$0")" && pwd)"

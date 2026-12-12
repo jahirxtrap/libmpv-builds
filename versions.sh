@@ -39,5 +39,5 @@ ZLIB_URL=https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.xz
 ZLIB_SHA256=4f11c512053d7bab8d9e9b89bde3575add3e4c50a383b42ef6cb837035fc5a7c
 
 LIBICONV_VERSION=1.19
-LIBICONV_URL=https://ftpmirror.gnu.org/gnu/libiconv/libiconv-1.19.tar.gz
+LIBICONV_URL=https://ftp.gnu.org/gnu/libiconv/libiconv-1.19.tar.gz
 LIBICONV_SHA256=88dd96a8c0464eca144fc791ae60cd31cd8ee78321e67397e25fc095c4a19aa6
