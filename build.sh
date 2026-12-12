@@ -85,6 +85,7 @@ cpp = '$CXX'
 ar = '$AR'
 strip = '$STRIP'
 windres = '$WINDRES'
+dlltool = '$host-dlltool'
 pkg-config = '$static_pkg_config'
 nasm = 'nasm'
 
