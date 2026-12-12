@@ -21,6 +21,18 @@ jobs:
           - target: windows-x86_64
             os: ubuntu-24.04
             packages: gcc-mingw-w64-x86-64-posix g++-mingw-w64-x86-64-posix binutils-mingw-w64-x86-64 nasm ninja-build pkg-config cmake python3-pip git make
+          - target: android-aarch64
+            os: ubuntu-22.04
+            packages: nasm ninja-build pkg-config cmake python3-pip git
+          - target: android-armv7
+            os: ubuntu-22.04
+            packages: nasm ninja-build pkg-config cmake python3-pip git
+          - target: android-x86_64
+            os: ubuntu-22.04
+            packages: nasm ninja-build pkg-config cmake python3-pip git
+          - target: macos-universal
+            os: macos-latest
+            packages: nasm ninja meson pkgconf cmake
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -29,10 +41,14 @@ jobs:
         env:
           PACKAGES: ${{ matrix.packages }}
         run: |
-          sudo apt-get update
-          sudo apt-get install -y $PACKAGES
-          PIP_BREAK_SYSTEM_PACKAGES=1 python3 -m pip install --user meson
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          if [ "$RUNNER_OS" = macOS ]; then
+            brew install $PACKAGES
+          else
+            sudo apt-get update
+            sudo apt-get install -y $PACKAGES
+            PIP_BREAK_SYSTEM_PACKAGES=1 python3 -m pip install --user meson
+            echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          fi
 
       - name: Build libmpv
         run: bash build.sh ${{ matrix.target }}
