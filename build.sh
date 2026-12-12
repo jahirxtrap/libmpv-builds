@@ -310,8 +310,14 @@ case "$target" in
     otool -L "$package/lib/libmpv.2.dylib"
     ;;
   windows-x86_64)
-    cp "$prefix/bin/libmpv-2.dll" "$mpv/libmpv/mpv.def" "$package/"
+    cp "$prefix/bin/libmpv-2.dll" "$package/"
     "$STRIP" --strip-unneeded "$package/libmpv-2.dll"
+    {
+      echo "LIBRARY libmpv-2"
+      echo "EXPORTS"
+      "$host-objdump" -p "$package/libmpv-2.dll" | awk '/\[ *[0-9]+\]/ && $NF ~ /^mpv_/ { print $NF }'
+    } > "$package/mpv.def"
+    grep -c "^mpv_" "$package/mpv.def"
     "$host-objdump" -p "$package/libmpv-2.dll" | grep "DLL Name"
     ;;
 esac
