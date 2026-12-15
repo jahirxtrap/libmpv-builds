@@ -1,0 +1,72 @@
+--- a/libavcodec/mediacodecdec.c
++++ b/libavcodec/mediacodecdec.c
+@@ -31,6 +31,7 @@
+ #include "libavutil/opt.h"
+ #include "libavutil/intreadwrite.h"
+ #include "libavutil/pixfmt.h"
++#include "libavutil/time.h"
+ #include "libavutil/internal.h"
+ 
+ #include "avcodec.h"
+@@ -46,6 +47,8 @@
+ #include "mediacodec_wrapper.h"
+ #include "mediacodecdec_common.h"
+ 
++#define STALL_LIMIT_US 3000000
++
+ typedef struct MediaCodecContext {
+ 
+     AVClass *avclass;
+@@ -60,6 +63,8 @@
+     int use_ndk_codec;
+     // Ref. MediaFormat KEY_OPERATING_RATE
+     int operating_rate;
++
++    int64_t stalled_since;
+ } MediaCodecContext;
+ 
+ static av_cold int mediacodec_decode_close(AVCodecContext *avctx)
+@@ -504,8 +509,10 @@
+ 
+     /* poll for new frame */
+     ret = ff_mediacodec_dec_receive(avctx, s->ctx, frame, false);
+-    if (ret != AVERROR(EAGAIN))
++    if (ret != AVERROR(EAGAIN)) {
++        s->stalled_since = 0;
+         return ret;
++    }
+ 
+     /* feed decoder */
+     while (1) {
+@@ -521,10 +528,21 @@
+                  * return EAGAIN, which violate the design.
+                  */
+                 if (ff_AMediaCodec_infoTryAgainLater(s->ctx->codec, index) &&
+-                    ret == AVERROR(EAGAIN))
+-                    continue;
++                    ret == AVERROR(EAGAIN)) {
++                    int64_t now = av_gettime_relative();
++                    if (!s->stalled_since)
++                        s->stalled_since = now;
++                    if (now - s->stalled_since < STALL_LIMIT_US) {
++                        av_usleep(1000);
++                        continue;
++                    }
++                    av_log(avctx, AV_LOG_ERROR, "The codec takes no input and gives no output\n");
++                    return AVERROR_EXTERNAL;
++                }
++                s->stalled_since = 0;
+                 return ret;
+             }
++            s->stalled_since = 0;
+             s->ctx->current_input_buffer = index;
+         }
+ 
+@@ -576,6 +594,7 @@
+     MediaCodecContext *s = avctx->priv_data;
+ 
+     av_packet_unref(&s->buffered_pkt);
++    s->stalled_since = 0;
+ 
+     ff_mediacodec_dec_flush(avctx, s->ctx);
+ }

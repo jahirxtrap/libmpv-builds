@@ -260,6 +260,9 @@ esac
 meson_build "$(fetch dav1d "$DAV1D_URL" "$DAV1D_SHA256")" -Denable_tools=false -Denable_tests=false
 
 ffmpeg="$(fetch ffmpeg "$FFMPEG_URL" "$FFMPEG_SHA256")"
+for change in "$root"/patches/ffmpeg-*.patch; do
+  patch -d "$ffmpeg" -p1 < "$change"
+done
 mkdir -p "$work/build/ffmpeg"
 (
   cd "$work/build/ffmpeg"
@@ -324,7 +327,7 @@ case "$target" in
 esac
 cat > "$package/SOURCES.txt" <<EOF
 mpv $MPV_VERSION (LGPL-2.1+) $MPV_URL
-FFmpeg $FFMPEG_VERSION (LGPL) $FFMPEG_URL
+FFmpeg $FFMPEG_VERSION (LGPL) $FFMPEG_URL with the changes in patches/
 libplacebo $LIBPLACEBO_VERSION (LGPL-2.1+) $LIBPLACEBO_GIT $LIBPLACEBO_COMMIT
 dav1d $DAV1D_VERSION (BSD-2-Clause) $DAV1D_URL
 mbedtls $MBEDTLS_VERSION (Apache-2.0) $MBEDTLS_URL
